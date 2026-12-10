@@ -24,13 +24,11 @@ switch($method) {
                 sendResponse(false, "jurusan tidak ditemukan", null, 404);
             }
             sendResponse(true, "berhasil", $data, 200);
-            exit; // Hentikan eksekusi jika sudah dapat data by ID
         }
 
-        // 2. GET by Search (jurusan.php?search=<keyword>) -> TAMBAHAN BARU
+        // 2. GET by Search (jurusan.php?search=<keyword>)
         if(isset($_GET['search'])) {
             $search = "%" . $_GET['search'] . "%";
-            // Mencari berdasarkan kode_jurusan, nama_jurusan, atau fakultas
             $q = "SELECT id, kode_jurusan, nama_jurusan, fakultas FROM jurusan 
                   WHERE kode_jurusan LIKE ? OR nama_jurusan LIKE ? OR fakultas LIKE ? 
                   ORDER BY id DESC";
@@ -49,7 +47,6 @@ switch($method) {
                 $data[] = $row;
             }
             sendResponse(true, "berhasil", $data, 200);
-            exit; // Hentikan eksekusi agar tidak lanjut ke GET All
         }
 
         // 3. GET All (jurusan.php)
@@ -67,7 +64,6 @@ switch($method) {
         break;
 
     case 'POST':
-        // (Kode POST tetap sama seperti sebelumnya)
         $input = json_decode(file_get_contents("php://input"), true);
         
         if (!$input || !isset($input['kode_jurusan']) || !isset($input['nama_jurusan']) || !isset($input['fakultas'])) {
@@ -99,7 +95,6 @@ switch($method) {
         break;
 
     case 'PUT':
-        // (Kode PUT tetap sama seperti sebelumnya)
         if (!isset($_GET['id'])) {
             sendResponse(false, "id wajib di isi di url", null, 400);
         }
@@ -143,7 +138,6 @@ switch($method) {
         break;
 
     case 'DELETE':
-        // (Kode DELETE tetap sama seperti sebelumnya)
         if (!isset($_GET['id'])) {
             sendResponse(false, "id wajib di isi di url", null, 400);
         }
