@@ -8,7 +8,7 @@ import java.util.concurrent.TimeUnit
 object ApiConfig {
     // Perhatikan: URL ini diambil dari browser PHP kamu sebelumnya.
     // Port :8080 tidak dipakai karena server lokal kamu jalan di port standar (80).
-    private const val BASE_URL = "http://10.0.2.2/pdcs/akademik/api/"
+    private const val BASE_URL = "http://10.0.2.2/2511530012-PDCS/akademik/api/"
 
     fun getApiService(): ApiInterface {
         val loggingInterceptor = HttpLoggingInterceptor().apply {
